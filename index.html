@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNKNOWN_UNIVERSAL</title>
+
+<style>
+:root {
+--bg:#020914;
+--panel:#081a2b;
+--line:#174765;
+--ice:#9beaff;
+--blue:#328fc1;
+--text:#e8faff;
+--muted:#83a8bd;
+}
+
+* {box-sizing:border-box}
+
+body {
+margin:0;
+min-width:1100px;
+background:
+radial-gradient(ellipse at 50% 0%,#103b59,transparent 55%),
+#020914;
+color:var(--text);
+font-family:Arial,sans-serif;
+}
+
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+
+header {
+height:75px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 35px;
+background:#030f1c;
+border-bottom:1px solid var(--line);
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.logo {
+font-size:22px;
+font-weight:900;
+letter-spacing:4px;
+color:var(--ice);
+text-shadow:0 0 20px var(--blue);
+}
+
+.online {color:var(--ice);font-size:12px}
+
+.layout {
+display:flex;
+min-height:calc(100vh - 75px);
+}
+
+aside {
+width:245px;
+flex-shrink:0;
+padding:22px 15px;
+background:#030f1c;
+border-right:1px solid var(--line);
+}
+
+.nav-title {
+color:#527f9a;
+font-size:10px;
+letter-spacing:3px;
+margin:22px 12px 10px;
+}
+
+.nav {
+display:block;
+width:100%;
+text-align:left;
+padding:13px;
+margin:5px 0;
+color:#a3c4d7;
+background:transparent;
+border:1px solid transparent;
+border-radius:8px;
+transition:.2s;
+}
+
+.nav:hover,.nav.active {
+background:#103451;
+border-color:#24638c;
+color:var(--ice);
+box-shadow:0 0 18px #328fc122;
+}
+
+main {
+flex:1;
+padding:35px;
+min-width:0;
+}
+
+.page {display:none}
+
+.page.active {
+display:block;
+animation:appear .3s ease;
+}
+
+@keyframes appear {
+from {opacity:0;transform:translateY(10px)}
+to {opacity:1;transform:translateY(0)}
+}
+
+h1 {
+color:var(--ice);
+font-size:32px;
+margin:0 0 10px;
+}
+
+h2,h3 {color:var(--ice)}
+
+.subtitle {
+color:var(--muted);
+margin-bottom:28px;
+}
+
+.hero {
+padding:35px;
+border:1px solid #24638c;
+border-radius:15px;
+background:linear-gradient(120deg,#0b2944,#061525);
+box-shadow:0 0 35px #328fc122;
+margin-bottom:22px;
+}
+
+.hero h2 {font-size:28px;margin-top:0}
+.hero p {color:#a8c6d9;line-height:1.7}
+
+.grid {
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:17px;
+}
+
+.card,.tool {
+background:linear-gradient(145deg,#0b2239,#061322);
+border:1px solid var(--line);
+border-radius:12px;
+padding:22px;
+transition:.2s;
+}
+
+.card:hover {
+transform:translateY(-4px);
+border-color:var(--ice);
+box-shadow:0 8px 25px #328fc122;
+}
+
+.card p {
+color:var(--muted);
+line-height:1.5;
+}
+
+.tool {margin-bottom:17px}
+
+button.primary {
+padding:11px 17px;
+color:var(--ice);
+background:#103b59;
+border:1px solid #328fc1;
+border-radius:7px;
+transition:.2s;
+}
+
+button.primary:hover {
+background:#18577e;
+box-shadow:0 0 15px #328fc155;
+}
+
+button:disabled {
+opacity:.5;
+cursor:wait;
+}
+
+input,textarea,select {
+width:100%;
+padding:12px;
+margin:8px 0 14px;
+border:1px solid var(--line);
+border-radius:7px;
+background:#020d1b;
+color:white;
+outline:none;
+}
+
+input:focus,textarea:focus,select:focus {
+border-color:var(--ice);
+}
+
+textarea {
+min-height:110px;
+resize:vertical;
+}
+
+.output {
+padding:13px;
+margin:12px 0;
+min-height:43px;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+background:#020d1b;
+border:1px solid var(--line);
+border-radius:7px;
+color:var(--ice);
+}
+
+.small {
+font-size:12px;
+color:var(--muted);
+}
+
+footer {
+margin-top:40px;
+padding:20px;
+text-align:center;
+color:#52738b;
+border-top:1px solid var(--line);
+}
+
+#toast {
+position:fixed;
+right:25px;
+bottom:25px;
+z-index:100;
+background:#103b59;
+border:1px solid var(--ice);
+padding:15px 22px;
+border-radius:9px;
+color:white;
+opacity:0;
+transform:translateY(15px);
+transition:.25s;
+pointer-events:none;
+}
+
+#toast.show {
+opacity:1;
+transform:translateY(0);
+}
+
+#chessBoard,#checkersBoard {
+display:grid;
+grid-template-columns:repeat(8,55px);
+width:440px;
+border:2px solid var(--blue);
+}
+
+.square {
+width:55px;
+height:55px;
+border:0;
+font-size:30px;
+color:#fff;
+}
+
+.light {background:#b5d9e8}
+.dark {background:#16415f}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">UNKNOWN_UNIVERSAL</div>
+<div class="online">● SYSTEM ONLINE</div>
+</header>
+
+<div class="layout">
+
+<aside>
+<div class="nav-title">ОСНОВНОЕ</div>
+<button class="nav active" data-page="home">⌂ Главная</button>
+<button class="nav" data-page="news">▤ Новости</button>
+<button class="nav" data-page="guides">▣ Гайды</button>
+<button class="nav" data-page="tips">✧ Советы</button>
+
+<div class="nav-title">ИНСТРУМЕНТЫ</div>
+<button class="nav" data-page="utilities">⚙ Утилиты</button>
+<button class="nav" data-page="translator">⇄ Переводчик</button>
+<button class="nav" data-page="speedtest">◉ Speedtest</button>
+
+<div class="nav-title">РАЗВЛЕЧЕНИЯ</div>
+<button class="nav" data-page="chess">♟ Шахматы</button>
+<button class="nav" data-page="checkers">◈ Шашки</button>
+
+<div class="nav-title">ЛИЧНОЕ</div>
+<button class="nav" data-page="notes">▧ Заметки</button>
+<button class="nav" data-page="tasks">☑ Задачи</button>
+<button class="nav" data-page="about">ⓘ О проекте</button>
+</aside>
+
+<main>
+
+<section class="page active" id="home">
+<h1>CONTROL CENTER</h1>
+<p class="subtitle">Универсальная цифровая платформа.</p>
+
+<div class="hero">
+<h2>ABSOLUTE ZERO</h2>
+<p>Добро пожаловать в UNKNOWN_UNIVERSAL.</p>
+<p>Инструменты, информация и развлечения в одном месте.</p>
+<button class="primary" data-go="utilities">Открыть инструменты →</button>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>⚙ Утилиты</h3>
+<p>Генераторы, калькулятор, конвертеры.</p>
+<button class="primary" data-go="utilities">Открыть</button>
+</div>
+
+<div class="card">
+<h3>⇄ Переводчик</h3>
+<p>Перевод текста на разные языки.</p>
+<button class="primary" data-go="translator">Открыть</button>
+</div>
+
+<div class="card">
+<h3>◉ Speedtest</h3>
+<p>Проверка интернет-соединения.</p>
+<button class="primary" data-go="speedtest">Открыть</button>
+</div>
+
+<div class="card">
+<h3>♟ Шахматы</h3>
+<p>Шахматная доска.</p>
+<button class="primary" data-go="chess">Открыть</button>
+</div>
+
+<div class="card">
+<h3>▧ Заметки</h3>
+<p>Личные записи.</p>
+<button class="primary" data-go="notes">Открыть</button>
+</div>
+
+<div class="card">
+<h3>☑ Задачи</h3>
+<p>Список дел.</p>
+<button class="primary" data-go="tasks">Открыть</button>
+</div>
+</div>
+</section>
+
+<section class="page" id="news">
+<h1>Новости</h1>
+<p class="subtitle">Информационный раздел.</p>
+<div class="card">
+<h3>UNKNOWN_UNIVERSAL</h3>
+<p>Платформа обновляется. Здесь будут появляться новости проекта.</p>
+</div>
+</section>
+
+<section class="page" id="guides">
+<h1>Гайды</h1>
+<p class="subtitle">Полезные инструкции.</p>
+<div class="grid">
+<div class="card">
+<h3>Безопасность</h3>
+<p>Используй уникальные пароли и не передавай их другим.</p>
+</div>
+<div class="card">
+<h3>Резервные копии</h3>
+<p>Сохраняй важные файлы в нескольких местах.</p>
+</div>
+<div class="card">
+<h3>Интернет</h3>
+<p>Проверяй адрес сайта перед вводом личных данных.</p>
+</div>
+</div>
+</section>
+
+<section class="page" id="tips">
+<h1>Советы</h1>
+<p class="subtitle">Полезные рекомендации.</p>
+<div class="grid">
+<div class="card"><h3>Организация</h3><p>Разделяй большие задачи на небольшие этапы.</p></div>
+<div class="card"><h3>Концентрация</h3><p>Отключай лишние уведомления во время работы.</p></div>
+<div class="card"><h3>Безопасность</h3><p>Не открывай подозрительные ссылки.</p></div>
+</div>
+</section>
+<section class="page" id="utilities">
+<h1>Утилиты</h1>
+<p class="subtitle">Набор цифровых инструментов.</p>
+
+<div class="grid">
+
+<div class="tool">
+<h3>Генератор паролей</h3>
+<input id="passLength" type="number" min="4" max="64" value="16">
+<button class="primary" id="generatePass">Создать</button>
+<div class="output" id="passOutput">Результат</div>
+<button class="primary" id="copyPass">Копировать</button>
+</div>
+
+<div class="tool">
+<h3>Случайное число</h3>
+<input id="randomMin" type="number" value="1" placeholder="Минимум">
+<input id="randomMax" type="number" value="100" placeholder="Максимум">
+<button class="primary" id="generateRandom">Сгенерировать</button>
+<div class="output" id="randomOutput">Результат</div>
+</div>
+
+<div class="tool">
+<h3>Калькулятор</h3>
+<input id="calcA" type="number" placeholder="Первое число">
+<select id="calcOp">
+<option value="+">Сложение</option>
+<option value="-">Вычитание</option>
+<option value="*">Умножение</option>
+<option value="/">Деление</option>
+</select>
+<input id="calcB" type="number" placeholder="Второе число">
+<button class="primary" id="calculate">Посчитать</button>
+<div class="output" id="calcOutput">Результат</div>
+</div>
+
+<div class="tool">
+<h3>Конвертер длины</h3>
+<input id="lengthValue" type="number" placeholder="Значение">
+<select id="lengthFrom">
+<option value="1">Метры</option>
+<option value="1000">Километры</option>
+<option value="0.01">Сантиметры</option>
+<option value="0.001">Миллиметры</option>
+</select>
+<select id="lengthTo">
+<option value="1">Метры</option>
+<option value="1000">Километры</option>
+<option value="0.01">Сантиметры</option>
+<option value="0.001">Миллиметры</option>
+</select>
+<button class="primary" id="convertLength">Конвертировать</button>
+<div class="output" id="lengthOutput">Результат</div>
+</div>
+
+<div class="tool">
+<h3>Анализатор текста</h3>
+<textarea id="analyzeText" placeholder="Введи текст"></textarea>
+<button class="primary" id="analyzeButton">Анализировать</button>
+<div class="output" id="analyzeOutput">Результат</div>
+</div>
+
+<div class="tool">
+<h3>UUID</h3>
+<button class="primary" id="generateUUID">Создать UUID</button>
+<div class="output" id="uuidOutput">Результат</div>
+</div>
+
+<div class="tool">
+<h3>Base64</h3>
+<textarea id="baseInput" placeholder="Текст"></textarea>
+<button class="primary" id="baseEncode">Кодировать</button>
+<button class="primary" id="baseDecode">Декодировать</button>
+<div class="output" id="baseOutput">Результат</div>
+</div>
+
+<div class="tool">
+<h3>JSON-проверка</h3>
+<textarea id="jsonInput" placeholder='{"name":"UNKNOWN"}'></textarea>
+<button class="primary" id="jsonCheck">Проверить</button>
+<div class="output" id="jsonOutput">Результат</div>
+</div>
+
+<div class="tool">
+<h3>Секундомер</h3>
+<div class="output" id="timerOutput">00:00:00</div>
+<button class="primary" id="timerStart">Старт</button>
+<button class="primary" id="timerStop">Стоп</button>
+<button class="primary" id="timerReset">Сброс</button>
+</div>
+
+</div>
+</section>
+
+<section class="page" id="translator">
+<h1>Переводчик</h1>
+<p class="subtitle">Онлайн-перевод текста.</p>
+
+<div class="tool">
+<label>С какого языка</label>
+<select id="translateFrom">
+<option value="ru">Русский</option>
+<option value="en">Английский</option>
+<option value="zh">Китайский</option>
+<option value="ja">Японский</option>
+<option value="de">Немецкий</option>
+<option value="fr">Французский</option>
+<option value="es">Испанский</option>
+</select>
+
+<label>На какой язык</label>
+<select id="translateTo">
+<option value="en">Английский</option>
+<option value="ru">Русский</option>
+<option value="zh">Китайский</option>
+<option value="ja">Японский</option>
+<option value="de">Немецкий</option>
+<option value="fr">Французский</option>
+<option value="es">Испанский</option>
+</select>
+
+<textarea id="translateInput" placeholder="Введи текст"></textarea>
+<button class="primary" id="translateButton">Перевести</button>
+<div class="output" id="translateOutput">Перевод появится здесь</div>
+</div>
+</section>
+
+<section class="page" id="speedtest">
+<h1>Speedtest</h1>
+<p class="subtitle">Приблизительная проверка соединения.</p>
+
+<div class="tool">
+<div class="output" id="speedStatus">Ожидание запуска</div>
+
+<div class="grid">
+<div class="card">
+<h3>Ping</h3>
+<div id="pingResult">—</div>
+</div>
+
+<div class="card">
+<h3>Download</h3>
+<div id="downloadResult">—</div>
+</div>
+
+<div class="card">
+<h3>Upload</h3>
+<div id="uploadResult">—</div>
+</div>
+</div>
+
+<br>
+<button class="primary" id="speedStart">Начать проверку</button>
+<p class="small">Результаты приблизительные и зависят от сети.</p>
+</div>
+</section>
+
+<section class="page" id="chess">
+<h1>Шахматы</h1>
+<p class="subtitle">Демонстрационная доска.</p>
+<div id="chessBoard"></div>
+<br>
+<button class="primary" id="chessReset">Сбросить</button>
+</section>
+
+<section class="page" id="checkers">
+<h1>Шашки</h1>
+<p class="subtitle">Демонстрационная доска.</p>
+<div id="checkersBoard"></div>
+<br>
+<button class="primary" id="checkersReset">Сбросить</button>
+</section>
+
+<section class="page" id="notes">
+<h1>Заметки</h1>
+<p class="subtitle">Записи хранятся в браузере.</p>
+<div class="tool">
+<textarea id="notesInput" placeholder="Твоя заметка"></textarea>
+<button class="primary" id="saveNotes">Сохранить</button>
+<div class="output" id="notesStatus">Готово</div>
+</div>
+</section>
+
+<section class="page" id="tasks">
+<h1>Задачи</h1>
+<p class="subtitle">Список твоих дел.</p>
+<div class="tool">
+<input id="taskInput" placeholder="Новая задача">
+<button class="primary" id="addTask">Добавить</button>
+<div id="taskList"></div>
+</div>
+</section>
+
+<section class="page" id="about">
+<h1>О проекте</h1>
+<div class="hero">
+<h2>UNKNOWN_UNIVERSAL</h2>
+<p>Универсальная цифровая платформа.</p>
+<p>Версия: 5.0</p>
+<p>Интерфейс: HTML / CSS / JavaScript</p>
+<p>Тема: ABSOLUTE ZERO</p>
+</div>
+</section>
+
+<footer>UNKNOWN_UNIVERSAL · ABSOLUTE ZERO · 2026</footer>
+</main>
+</div>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+
+(function(){
+
+function el(id){
+return document.getElementById(id);
+}
+
+function toast(message){
+var box=el("toast");
+box.textContent=message;
+box.classList.add("show");
+setTimeout(function(){
+box.classList.remove("show");
+},2200);
+}
+
+function bind(id,callback){
+var element=el(id);
+if(!element)return;
+element.addEventListener("click",function(event){
+try{
+callback(event);
+}catch(error){
+console.error(error);
+toast("Ошибка: "+error.message);
+}
+});
+}
+
+/* НАВИГАЦИЯ */
+
+function openPage(id){
+document.querySelectorAll(".page").forEach(function(page){
+page.classList.remove("active");
+});
+
+document.querySelectorAll(".nav").forEach(function(button){
+button.classList.remove("active");
+});
+
+var target=el(id);
+if(target)target.classList.add("active");
+
+document.querySelectorAll(".nav").forEach(function(button){
+if(button.dataset.page===id){
+button.classList.add("active");
+}
+});
+
+window.scrollTo(0,0);
+}
+
+document.querySelectorAll(".nav").forEach(function(button){
+button.addEventListener("click",function(){
+openPage(button.dataset.page);
+});
+});
+
+document.querySelectorAll("[data-go]").forEach(function(button){
+button.addEventListener("click",function(){
+openPage(button.dataset.go);
+});
+});
+
+/* ГЕНЕРАТОР ПАРОЛЕЙ */
+
+bind("generatePass",function(){
+var length=Number(el("passLength").value);
+
+if(!Number.isInteger(length)||length<4||length>64){
+el("passOutput").textContent="Длина от 4 до 64";
+return;
+}
+
+var chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
+var result="";
+
+for(var i=0;i<length;i++){
+result+=chars[Math.floor(Math.random()*chars.length)];
+}
+
+el("passOutput").textContent=result;
+});
+
+bind("copyPass",function(){
+var value=el("passOutput").textContent;
+
+if(navigator.clipboard){
+navigator.clipboard.writeText(value).then(function(){
+toast("Скопировано");
+}).catch(function(){
+toast("Копирование недоступно");
+});
+}else{
+toast("Копирование недоступно");
+}
+});
+
+/* СЛУЧАЙНОЕ ЧИСЛО */
+
+bind("generateRandom",function(){
+var min=Number(el("randomMin").value);
+var max=Number(el("randomMax").value);
+
+if(!Number.isFinite(min)||!Number.isFinite(max)||min>max||
+!Number.isInteger(min)||!Number.isInteger(max)){
+el("randomOutput").textContent="Проверь границы";
+return;
+}
+
+el("randomOutput").textContent=
+Math.floor(Math.random()*(max-min+1))+min;
+});
+
+/* КАЛЬКУЛЯТОР */
+
+bind("calculate",function(){
+var a=Number(el("calcA").value);
+var b=Number(el("calcB").value);
+var op=el("calcOp").value;
+
+if(el("calcA").value===""||el("calcB").value===""){
+el("calcOutput").textContent="Введи оба числа";
+return;
+}
+
+var result;
+
+if(op==="+")result=a+b;
+if(op==="-")result=a-b;
+if(op==="*")result=a*b;
+
+if(op==="/"){
+if(b===0){
+el("calcOutput").textContent="Делить на ноль нельзя";
+return;
+}
+result=a/b;
+}
+
+el("calcOutput").textContent=String(result);
+});
+
+/* КОНВЕРТЕР */
+
+bind("convertLength",function(){
+var value=Number(el("lengthValue").value);
+
+if(el("lengthValue").value===""){
+el("lengthOutput").textContent="Введи значение";
+return;
+}
+
+var from=Number(el("lengthFrom").value);
+var to=Number(el("lengthTo").value);
+
+el("lengthOutput").textContent=String(value*from/to);
+});
+
+/* АНАЛИЗАТОР */
+
+bind("analyzeButton",function(){
+var text=el("analyzeText").value;
+var words=text.trim()?text.trim().split(/\s+/).length:0;
+
+el("analyzeOutput").textContent=
+"Символов: "+text.length+
+"\nСлов: "+words+
+"\nСтрок: "+(text?text.split("\n").length:0);
+});
+
+/* UUID */
+
+bind("generateUUID",function(){
+var uuid="xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){
+var r=Math.random()*16|0;
+return (c==="x"?r:(r&3|8)).toString(16);
+});
+
+el("uuidOutput").textContent=uuid;
+});
+
+/* BASE64 */
+
+bind("baseEncode",function(){
+try{
+el("baseOutput").textContent=btoa(unescape(encodeURIComponent(el("baseInput").value)));
+}catch(error){
+el("baseOutput").textContent="Ошибка кодирования";
+}
+});
+
+bind("baseDecode",function(){
+try{
+el("baseOutput").textContent=decodeURIComponent(escape(atob(el("baseInput").value)));
+}catch(error){
+el("baseOutput").textContent="Неверный Base64";
+}
+});
+
+/* JSON */
+
+bind("jsonCheck",function(){
+try{
+var data=JSON.parse(el("jsonInput").value);
+el("jsonOutput").textContent="JSON корректен:\n"+JSON.stringify(data,null,2);
+}catch(error){
+el("jsonOutput").textContent="Ошибка: "+error.message;
+}
+});
+/* СЕКУНДОМЕР */
+
+var seconds=0;
+var timer=null;
+
+function showTimer(){
+var h=Math.floor(seconds/3600);
+var m=Math.floor(seconds%3600/60);
+var s=seconds%60;
+
+el("timerOutput").textContent=
+String(h).padStart(2,"0")+":"+
+String(m).padStart(2,"0")+":"+
+String(s).padStart(2,"0");
+}
+
+bind("timerStart",function(){
+if(timer!==null)return;
+timer=setInterval(function(){
+seconds++;
+showTimer();
+},1000);
+});
+
+bind("timerStop",function(){
+clearInterval(timer);
+timer=null;
+});
+
+bind("timerReset",function(){
+clearInterval(timer);
+timer=null;
+seconds=0;
+showTimer();
+});
+
+/* ПЕРЕВОДЧИК */
+
+bind("translateButton",async function(){
+var text=el("translateInput").value.trim();
+var from=el("translateFrom").value;
+var to=el("translateTo").value;
+
+if(!text){
+el("translateOutput").textContent="Введи текст";
+return;
+}
+
+if(from===to){
+el("translateOutput").textContent=text;
+return;
+}
+
+el("translateOutput").textContent="Переводим...";
+
+try{
+var url="https://api.mymemory.translated.net/get?q="+
+encodeURIComponent(text)+"&langpair="+from+"|"+to;
+
+var response=await fetch(url);
+if(!response.ok)throw new Error("Сервис недоступен");
+
+var data=await response.json();
+el("translateOutput").textContent=data.responseData.translatedText;
+
+}catch(error){
+el("translateOutput").textContent="Ошибка перевода";
+}
+});
+
+/* SPEEDTEST */
+
+bind("speedStart",async function(){
+var button=el("speedStart");
+button.disabled=true;
+el("speedStatus").textContent="Проверка...";
+
+try{
+var start=performance.now();
+
+var response=await fetch(
+"https://speed.cloudflare.com/__down?bytes=1000",
+{cache:"no-store"}
+);
+
+if(!response.ok)throw new Error("Ошибка соединения");
+
+await response.arrayBuffer();
+
+el("pingResult").textContent=
+(performance.now()-start).toFixed(0)+" ms";
+
+start=performance.now();
+
+var download=await fetch(
+"https://speed.cloudflare.com/__down?bytes=1000000",
+{cache:"no-store"}
+);
+
+var data=await download.arrayBuffer();
+var time=(performance.now()-start)/1000;
+
+el("downloadResult").textContent=
+(data.byteLength*8/1000000/time).toFixed(2)+" Mbps";
+
+el("uploadResult").textContent="Не измерено";
+el("speedStatus").textContent="Проверка завершена";
+
+}catch(error){
+el("speedStatus").textContent="Ошибка соединения";
+}
+
+button.disabled=false;
+});
+
+/* ШАХМАТЫ */
+
+var chessStart=[
+"♜","♞","♝","♛","♚","♝","♞","♜",
+"♟","♟","♟","♟","♟","♟","♟","♟",
+"","","","","","","","",
+"","","","","","","","",
+"","","","","","","","",
+"","","","","","","","",
+"♙","♙","♙","♙","♙","♙","♙","♙",
+"♖","♘","♗","♕","♔","♗","♘","♖"
+];
+
+var chess=chessStart.slice();
+
+function drawBoard(id,pieces){
+var board=el(id);
+board.innerHTML="";
+var selected=-1;
+
+for(var i=0;i<64;i++){
+(function(index){
+var cell=document.createElement("button");
+
+cell.className="square "+
+((Math.floor(index/8)+index%8)%2===0?"light":"dark");
+
+cell.textContent=pieces[index];
+
+cell.addEventListener("click",function(){
+if(selected<0){
+if(!pieces[index])return;
+selected=index;
+cell.style.outline="3px solid #9beaff";
+}else{
+pieces[index]=pieces[selected];
+pieces[selected]="";
+drawBoard(id,pieces);
+}
+});
+
+board.appendChild(cell);
+})(i);
+}
+}
+
+function resetChess(){
+chess=chessStart.slice();
+drawBoard("chessBoard",chess);
+}
+
+bind("chessReset",resetChess);
+resetChess();
+
+/* ШАШКИ */
+
+var checkers=[];
+
+function resetCheckers(){
+checkers=new Array(64).fill("");
+
+for(var i=0;i<64;i++){
+var row=Math.floor(i/8);
+var col=i%8;
+
+if((row+col)%2===1){
+if(row<3)checkers[i]="●";
+if(row>4)checkers[i]="○";
+}
+}
+
+drawBoard("checkersBoard",checkers);
+}
+
+bind("checkersReset",resetCheckers);
+resetCheckers();
+
+/* ЗАМЕТКИ */
+
+try{
+el("notesInput").value=localStorage.getItem("uu_notes")||"";
+}catch(error){}
+
+bind("saveNotes",function(){
+try{
+localStorage.setItem("uu_notes",el("notesInput").value);
+el("notesStatus").textContent="Заметка сохранена";
+}catch(error){
+el("notesStatus").textContent="Ошибка сохранения";
+}
+});
+
+/* ЗАДАЧИ */
+
+var tasks=[];
+
+try{
+tasks=JSON.parse(localStorage.getItem("uu_tasks")||"[]");
+if(!Array.isArray(tasks))tasks=[];
+}catch(error){
+tasks=[];
+}
+
+function renderTasks(){
+var list=el("taskList");
+list.innerHTML="";
+
+tasks.forEach(function(task,index){
+var row=document.createElement("div");
+row.className="card";
+row.style.marginTop="10px";
+
+var label=document.createElement("span");
+label.textContent=task.text;
+
+if(task.done){
+label.style.textDecoration="line-through";
+}
+
+var done=document.createElement("button");
+done.className="primary";
+done.textContent=task.done?"Вернуть":"Готово";
+done.style.marginLeft="15px";
+
+done.addEventListener("click",function(){
+tasks[index].done=!tasks[index].done;
+saveTasks();
+});
+
+var remove=document.createElement("button");
+remove.className="primary";
+remove.textContent="Удалить";
+remove.style.marginLeft="10px";
+
+remove.addEventListener("click",function(){
+tasks.splice(index,1);
+saveTasks();
+});
+
+row.appendChild(label);
+row.appendChild(done);
+row.appendChild(remove);
+list.appendChild(row);
+});
+}
+
+function saveTasks(){
+try{
+localStorage.setItem("uu_tasks",JSON.stringify(tasks));
+}catch(error){}
+renderTasks();
+}
+
+bind("addTask",function(){
+var value=el("taskInput").value.trim();
+if(!value)return;
+
+tasks.push({text:value,done:false});
+el("taskInput").value="";
+saveTasks();
+});
+
+renderTasks();
+
+console.log("UNKNOWN_UNIVERSAL: SYSTEM READY");
+toast("SYSTEM ONLINE");
+
+})();
+</script>
+
+</body>
+</html>
+
